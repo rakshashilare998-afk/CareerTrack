@@ -903,7 +903,46 @@ def logout():
 
     return redirect(url_for("index"))
 
+@app.route("/import_opportunities", methods=["POST"])
+def import_opportunities():
 
+    if "admin_id" not in session:
+        flash("Please login as admin first.")
+        return redirect(url_for("admin_login"))
+
+    import json
+
+    try:
+        with open("opportunities_export.json", "r") as file:
+            opportunities = json.load(file)
+
+        conn = get_db_connection()
+
+        for item in opportunities:
+            conn.execute("""
+                INSERT INTO opportunities
+                (title, company, description, opportunity_type,
+                 location, eligibility, last_date)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (
+                item["title"],
+                item["company"],
+                item["description"],
+                item["opportunity_type"],
+                item["location"],
+                item["eligibility"],
+                item["last_date"]
+            ))
+
+        conn.commit()
+        conn.close()
+
+        flash("15 opportunities imported successfully!")
+
+    except Exception as e:
+        flash("Import failed: " + str(e))
+
+    return redirect(url_for("admin_dashboard"))
 # =====================================
 # RUN APPLICATION
 # =====================================

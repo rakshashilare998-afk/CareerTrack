@@ -1,0 +1,137 @@
+[
+    {
+        "title": "Python Developer",
+        "company": "Tech Solutions",
+        "description": "Work on Python development, flask applications and database management.\r\n",
+        "opportunity_type": "Internship",
+        "location": "Bengaluru",
+        "eligibility": "BCA/BSc/MCA students.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Junior python developer",
+        "company": "Technova solutions",
+        "description": "Develop python applications, write clean code, fix bugs and work with the development team.\r\n\r\n",
+        "opportunity_type": "Job",
+        "location": "Bengaluru",
+        "eligibility": "BCA/BSc CS/MCA/Python basics",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Frontend developer",
+        "company": "WebCraft technologies",
+        "description": "Build responsive websites, create attractive web pages and improve user experience.",
+        "opportunity_type": "Job",
+        "location": "Hyderabad",
+        "eligibility": "BCA or equivalent; HTML,CSS JavaScript",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Java Developer",
+        "company": "CodeSphere Pvt Ltd",
+        "description": "Develop Java applications, implement features and troubleshoot programming errors.",
+        "opportunity_type": "Job",
+        "location": "Pune",
+        "eligibility": "BCA/MCA; Java and OOP concepts.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Web Developer",
+        "company": "DigitalWave Solutions",
+        "description": "Design and maintain websites using modern web technologies and Flask.",
+        "opportunity_type": "Internship",
+        "location": "Mumbai",
+        "eligibility": "BCA; HTML, CSS and Python basics.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Software Testing Associate",
+        "company": "QualityBridge Technologies",
+        "description": "Test applications, identify bugs, prepare test cases and maintain quality reports.",
+        "opportunity_type": "Internship",
+        "location": "Chennai",
+        "eligibility": "BCA/BSc CS; testing fundamentals.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Data Analyst",
+        "company": "DataNest Analytics",
+        "description": "Analyse datasets, prepare reports and create useful data visualisations.",
+        "opportunity_type": "Internship",
+        "location": "Bengaluru",
+        "eligibility": "BCA; Excel, SQL and Python basics.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "UI/UX Designer",
+        "company": "CreativePixel Studio",
+        "description": "Design website layouts, create prototypes and improve digital user experiences.",
+        "opportunity_type": "Job",
+        "location": "Remote",
+        "eligibility": "BCA; Figma and design fundamentals.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Database Developer",
+        "company": "DBTech Systems",
+        "description": "Manage databases, write SQL queries and maintain organised data systems.",
+        "opportunity_type": "Job",
+        "location": "Hyderabad",
+        "eligibility": "BCA/MCA; SQL and database concepts.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Backend Developer",
+        "company": "CloudByte Technologies",
+        "description": "Develop backend services, connect databases and build application APIs.",
+        "opportunity_type": "Job",
+        "location": "Pune",
+        "eligibility": "BCA/MCA; Python, Flask and API basics.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Database Management Intern",
+        "company": "DBTech Systems",
+        "description": "Practise SQL queries, understand database design and learn how to manage structured information.",
+        "opportunity_type": "Internship",
+        "location": "Hyderabad",
+        "eligibility": "BCA/BSc CS students; SQL fundamentals.",
+        "last_date": "2027-01-31"
+    },
+    {
+        "title": "Software Testing Intern",
+        "company": "QualityBridge Technologies",
+        "description": "Learn software testing, prepare test cases, identify application issues and understand quality assurance.",
+        "opportunity_type": "Internship",
+        "location": "Chennai",
+        "eligibility": "BCA students; basic software development knowledge.",
+        "last_date": "2027-02-28"
+    },
+    {
+        "title": "Digital Marketing Intern",
+        "company": "BrightPath Media",
+        "description": "Learn digital marketing fundamentals, content planning, social media management and online campaign analysis.",
+        "opportunity_type": "Internship",
+        "location": "Dharwad",
+        "eligibility": "Any undergraduate student; communication and computer basics.",
+        "last_date": "2027-03-02"
+    },
+    {
+        "title": "IT Support Intern",
+        "company": "NextGen IT Services",
+        "description": "Learn basic troubleshooting, assist with technical support tasks and understand common software and hardware issues.",
+        "opportunity_type": "Internship",
+        "location": "Hubballi",
+        "eligibility": "BCA/BSc CS students; computer fundamentals.",
+        "last_date": "2027-03-06"
+    },
+    {
+        "title": "Java Development Intern",
+        "company": "CodeSphere Pvt Ltd",
+        "description": "Practise Java programming, develop simple applications and understand object-oriented software development.",
+        "opportunity_type": "Internship",
+        "location": "Pune",
+        "eligibility": "BCA/MCA students; Java and OOP fundamentals.",
+        "last_date": "2027-02-20"
+    }
+]

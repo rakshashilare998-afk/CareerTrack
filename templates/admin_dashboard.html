@@ -36,9 +36,7 @@
             margin: 40px auto;
         }
 
-        h1 {
-            color: #17213c;
-        }
+        h1 { color: #17213c; }
 
         .welcome {
             color: #666;
@@ -51,22 +49,15 @@
             gap: 20px;
         }
 
-        .stat-card {
+        .stat-card, .action-card {
             background: white;
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
         }
 
-        .stat-card h3 {
-            color: #666;
-            font-size: 15px;
-        }
-
-        .stat-card h2 {
-            color: #7655e8;
-            font-size: 30px;
-        }
+        .stat-card h3 { color: #666; font-size: 15px; }
+        .stat-card h2 { color: #7655e8; font-size: 30px; }
 
         .actions {
             margin-top: 35px;
@@ -75,15 +66,9 @@
             gap: 20px;
         }
 
-        .action-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-        }
+        .action-card { text-align: center; }
 
-        .action-card a {
+        .action-card a, .import-button {
             display: inline-block;
             background: #7655e8;
             color: white;
@@ -91,6 +76,21 @@
             border-radius: 7px;
             text-decoration: none;
             margin-top: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .action-card a:hover, .import-button:hover {
+            background: #6040ce;
+        }
+
+        .flash-message {
+            background: #e9e5ff;
+            color: #4932a5;
+            padding: 12px;
+            border-radius: 7px;
+            margin: 15px 0;
         }
     </style>
 </head>
@@ -114,6 +114,12 @@
             Welcome, {{ session.get('admin_name', 'Admin') }}!
             Manage CareerTrack opportunities here.
         </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
 
         <div class="stats">
 
@@ -141,9 +147,7 @@
             <div class="action-card">
                 <h3>Add Opportunity</h3>
                 <p>Publish a new internship or job.</p>
-                <a href="{{ url_for('add_opportunity') }}">
-                    Add Now
-                </a>
+                <a href="{{ url_for('add_opportunity') }}">Add Now</a>
             </div>
 
             <div class="action-card">
@@ -160,6 +164,21 @@
                 <a href="{{ url_for('view_applications') }}">
                     View Applications
                 </a>
+            </div>
+
+            <div class="action-card">
+                <h3>Import Opportunities</h3>
+                <p>Restore your previously exported jobs and internships.</p>
+
+                <form action="{{ url_for('import_opportunities') }}"
+                      method="POST"
+                      onsubmit="return confirm('Import all exported opportunities?');">
+
+                    <button type="submit" class="import-button">
+                        Import Opportunities
+                    </button>
+
+                </form>
             </div>
 
         </div>
