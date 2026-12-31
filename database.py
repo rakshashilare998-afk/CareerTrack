@@ -1,5 +1,8 @@
 
 import sqlite3
+import os
+from werkzeug.security import generate_password_hash
+
 
 def get_db_connection():
     conn = sqlite3.connect("careertrack.db")
@@ -24,7 +27,6 @@ def create_tables():
         )
     """)
 
-    # Add resume column to an existing database if missing
     columns = conn.execute(
         "PRAGMA table_info(students)"
     ).fetchall()
@@ -74,10 +76,30 @@ def create_tables():
         )
     """)
 
+    # CREATE ADMIN FROM ENVIRONMENT VARIABLES
+    admin_email = os.environ.get("ADMIN_EMAIL")
+    admin_password = os.environ.get("ADMIN_PASSWORD")
+
+    if admin_email and admin_password:
+        existing_admin = conn.execute(
+            "SELECT id FROM admins WHERE email = ?",
+            (admin_email,)
+        ).fetchone()
+
+        if not existing_admin:
+            conn.execute("""
+                INSERT INTO admins (name, email, password)
+                VALUES (?, ?, ?)
+            """, (
+                "CareerTrack Admin",
+                admin_email,
+                generate_password_hash(admin_password)
+            ))
+
     conn.commit()
     conn.close()
 
-    print("CareerTrack database created successfully!")
+    print("CareerTrack database initialized successfully!")
 
 
 if __name__ == "__main__":
