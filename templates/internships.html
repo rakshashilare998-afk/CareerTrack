@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Internships | CareerTrack</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f5f6fc;
+        }
+
+        .page-header {
+            background: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h2 {
+            color: #7655e8;
+        }
+
+        .page-header a {
+            text-decoration: none;
+            color: #7655e8;
+            font-weight: bold;
+        }
+
+        .internship-container {
+            padding: 45px 8%;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #202b48;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #858da0;
+        }
+
+        .flash-message {
+            padding: 15px;
+            background: #eeeaff;
+            color: #7655e8;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .internship-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .internship-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #eeeaff;
+        }
+
+        .internship-card h2 {
+            color: #202b48;
+            margin-bottom: 10px;
+        }
+
+        .company {
+            color: #7655e8;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #727c92;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            color: #626d84;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #7655e8;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .apply-btn:hover {
+            background: #5c3bc8;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 45px;
+            text-align: center;
+            border-radius: 15px;
+            color: #858da0;
+        }
+
+        @media(max-width: 700px) {
+            .internship-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="page-header">
+
+    <h2>CareerTrack</h2>
+
+    <a href="{{ url_for('student_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</header>
+
+
+<main class="internship-container">
+
+    <div class="heading">
+
+        <h1>Internship Opportunities 🎯</h1>
+
+        <p>
+            Discover internships and gain practical experience.
+        </p>
+
+    </div>
+
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+
+    {% if opportunities %}
+
+        <div class="internship-grid">
+
+            {% for item in opportunities %}
+
+                <div class="internship-card">
+
+                    <h2>{{ item['title'] }}</h2>
+
+                    <p class="company">
+                        🏢 {{ item['company'] }}
+                    </p>
+
+                    <p class="description">
+                        {{ item['description'] or 'No description available.' }}
+                    </p>
+
+                    <div class="details">
+
+                        <p>
+                            📍 Location:
+                            {{ item['location'] or 'Not specified' }}
+                        </p>
+
+                        <p>
+                            🎓 Eligibility:
+                            {{ item['eligibility'] or 'Not specified' }}
+                        </p>
+
+                        <p>
+                            📅 Last Date:
+                            {{ item['last_date'] or 'Not specified' }}
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('apply_internship', opportunity_id=item['id']) }}"
+                       class="apply-btn">
+                        Apply Now →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <h2>No Internships Available</h2>
+
+            <p>
+                New internship opportunities will appear here soon.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

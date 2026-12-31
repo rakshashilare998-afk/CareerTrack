@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack | Build Your Future</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Career<span>Track</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+
+        <a href="{{ url_for('login') }}" class="login-btn">
+            Student Login
+        </a>
+
+        <a href="{{ url_for('admin_login') }}" class="login-btn">
+            Admin Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="register-btn">
+            Get Started
+        </a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="tagline">
+            YOUR CAREER JOURNEY STARTS HERE
+        </p>
+
+        <h1>
+            Discover Opportunities.
+            <span>Build Your Future.</span>
+        </h1>
+
+        <p class="hero-description">
+            Explore internships, discover job opportunities,
+            develop your skills and take the next step
+            towards your dream career.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Join CareerTrack →
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Explore Features
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <div class="career-card">
+
+            <div class="card-icon">💼</div>
+
+            <h2>Career Opportunities</h2>
+
+            <p>
+                Find the right opportunity
+                for your future.
+            </p>
+
+            <div class="card-bottom">
+                <span>Internships</span>
+                <span>Jobs</span>
+                <span>Skills</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <p>WHAT WE OFFER</p>
+
+        <h2>Everything You Need to Grow</h2>
+
+        <span>
+            Start building your professional journey with CareerTrack.
+        </span>
+
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Find Internships</h3>
+            <p>
+                Explore internship opportunities
+                to gain practical experience.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Discover Jobs</h3>
+            <p>
+                Find job opportunities that
+                match your career interests.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Track Applications</h3>
+            <p>
+                Keep track of your applications
+                and their current status.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Improve Skills</h3>
+            <p>
+                Develop useful skills and
+                prepare for your career.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>About CareerTrack</h2>
+
+    <p>
+        CareerTrack is a student-focused career management
+        platform designed to connect students with internship
+        and job opportunities while helping them prepare
+        for their professional future.
+    </p>
+
+</section>
+
+<footer>
+
+    <h2>CareerTrack</h2>
+
+    <p>
+        Build Skills. Discover Opportunities. Grow Your Career.
+    </p>
+
+    <p class="copyright">
+        © 2026 CareerTrack. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Opportunities | CareerTrack</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6ff;
+            color: #17213c;
+            margin: 0;
+        }
+
+        nav {
+            background: #17213c;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .job-card h2 {
+            color: #7655e8;
+        }
+
+        .job-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #7655e8;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .message {
+            color: #6040ce;
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>CareerTrack</h2>
+    <div>
+        <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('internships') }}">Internships</a>
+        <a href="{{ url_for('my_applications') }}">My Applications</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>💼 Job Opportunities</h1>
+    <p>Discover job opportunities and take the next step in your career.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if opportunities %}
+
+        {% for item in opportunities %}
+
+        <div class="job-card">
+
+            <h2>{{ item['title'] }}</h2>
+
+            <p><strong>Company:</strong> {{ item['company'] }}</p>
+
+            <p><strong>Description:</strong> {{ item['description'] }}</p>
+
+            <p><strong>Location:</strong> {{ item['location'] }}</p>
+
+            <p><strong>Eligibility:</strong> {{ item['eligibility'] }}</p>
+
+            <p><strong>Last Date:</strong> {{ item['last_date'] }}</p>
+
+            <a class="apply-btn"
+               href="{{ url_for('apply_job', opportunity_id=item['id']) }}">
+                Apply Now
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Job Opportunities Available</h2>
+            <p>Please check again later.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

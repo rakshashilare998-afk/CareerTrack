@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Opportunity | CareerTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f3f5fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            max-width: 650px;
+            width: 90%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17213c;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #7655e8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6040ce;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7655e8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Add New Opportunity</h2>
+
+    <form method="POST">
+
+        <label>Opportunity Title</label>
+        <input type="text" name="title"
+               placeholder="Example: Python Developer Intern" required>
+
+        <label>Company Name</label>
+        <input type="text" name="company"
+               placeholder="Enter company name" required>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Enter opportunity description"
+                  required></textarea>
+
+        <label>Opportunity Type</label>
+        <select name="opportunity_type" required>
+            <option value="">Select Type</option>
+            <option value="Internship">Internship</option>
+            <option value="Job">Job</option>
+        </select>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               placeholder="Example: Bengaluru / Remote" required>
+
+        <label>Eligibility</label>
+        <textarea name="eligibility"
+                  placeholder="Enter eligibility requirements"
+                  required></textarea>
+
+        <label>Last Date to Apply</label>
+        <input type="date" name="last_date" required>
+
+        <button type="submit">Publish Opportunity</button>
+
+    </form>
+
+    <a class="back"
+       href="{{ url_for('admin_dashboard') }}">
+       Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
